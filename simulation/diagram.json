@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "kaifk-dev",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -145,
+      "left": 290,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 120,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -110,
+      "left": 110,
+      "attrs": { "color": "green", "label": "MODE" }
+    }
+  ],
+  "connections": [
+    [ "pot1:VCC", "uno:5V", "red", [ "v40", "h-220" ] ],
+    [ "pot1:GND", "uno:GND.2", "black", [ "v55", "h-200" ] ],
+    [ "pot1:SIG", "uno:A0", "green", [ "v70", "h-150" ] ],
+    [ "servo1:PWM", "uno:9", "orange", [ "h-85", "v130" ] ],
+    [ "servo1:V+", "uno:5V", "red", [ "h-40", "v330", "h-120" ] ],
+    [ "servo1:GND", "uno:GND.1", "black", [ "h-60", "v100" ] ],
+    [ "btn1:1.l", "uno:2", "blue", [ "h-15", "v85", "h85" ] ],
+    [ "btn1:2.l", "uno:GND.3", "black", [ "h-30", "v85", "h70" ] ]
+  ],
+  "dependencies": {}
+}

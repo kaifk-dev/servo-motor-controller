@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-compile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run C++ unit tests
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror firmware/servo_motor_controller/controller_logic.cpp tests/test_controller_logic.cpp -o test_runner
+          ./test_runner
+
+      - name: Validate Wokwi simulation and SVG assets
+        run: |
+          python3 -c "import json, tomllib, xml.etree.ElementTree as ET; d=json.load(open('simulation/diagram.json')); assert d['version']==1; tomllib.load(open('simulation/wokwi.toml', 'rb')); ET.parse('docs/circuit-diagram.svg')"
+
+      - name: Install Arduino CLI and AVR core
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install arduino:avr core and Servo library
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install Servo
+
+      - name: Compile sketch for Arduino Uno
+        run: |
+          arduino-cli compile --fqbn arduino:avr:uno --warnings all firmware/servo_motor_controller

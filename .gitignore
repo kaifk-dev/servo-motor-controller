@@ -1,0 +1,24 @@
+# Build outputs & compiled binaries
+build/
+*.elf
+*.hex
+*.bin
+*.eep
+*.exe
+*.o
+*.obj
+*.out
+
+# Arduino / PlatformIO / Wokwi caches
+.pio/
+.arduino15/
+*.wokwi-cache/
+
+# Python / OS / IDE
+__pycache__/
+.pytest_cache/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
