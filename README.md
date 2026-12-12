@@ -78,6 +78,30 @@ Separating `controller_logic.h` and `controller_logic.cpp` from `<Arduino.h>` al
 
 ---
 
+## Project Structure
+
+```text
+servo-motor-controller/
+├── .github/workflows/ci.yml                      # Host C++ tests, Wokwi/SVG check & arduino-cli compile
+├── docs/
+│   ├── circuit-diagram.svg                       # Custom SVG wiring schematic
+│   └── wiring-guide.md                           # Pinout, PWM timing & electrical safety notes
+├── firmware/
+│   └── servo_motor_controller/
+│       ├── controller_logic.cpp                  # Pure mapping, smoothing, debouncing & sweep logic
+│       ├── controller_logic.h
+│       └── servo_motor_controller.ino            # Arduino Uno sketch wiring hardware & Serial telemetry
+├── simulation/
+│   ├── diagram.json                              # Wokwi Uno + SG90 + Potentiometer + Push Button
+│   └── wokwi.toml                                # Firmware binary path config for Wokwi VS Code
+├── tests/
+│   └── test_controller_logic.cpp                 # Host C++17 unit test suite
+├── screenshots/.gitkeep
+└── README.md
+```
+
+---
+
 ## Firmware Explanation
 
 1. **ADC Mapping (`mapPotentiometerToAngle`):** Clamps `rawAdc` to `[0, 1023]` and applies rounded integer scaling across `[minAngle, maxAngle]`.
